@@ -22,6 +22,31 @@
         perspective: 500px;
       }
 
+      .flip-word__topline {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 16px !important;
+        margin-bottom: 12px !important;
+        color: rgba(245, 164, 239, 0.92) !important;
+        font-family: "Courier New", "Lucida Console", monospace !important;
+        font-size: 0.68rem !important;
+        line-height: 1 !important;
+        letter-spacing: 0.08em !important;
+        text-transform: uppercase !important;
+      }
+
+      .flip-word__topline span:first-child {
+        color: rgba(247, 247, 242, 0.62) !important;
+      }
+
+      .flip-word__counter {
+        color: #f5a4ef !important;
+        font-family: "Courier New", "Lucida Console", monospace !important;
+        font-size: 0.68rem !important;
+        letter-spacing: 0.08em !important;
+      }
+
       .flip-disk {
         display: block;
         width: 100%;
@@ -93,7 +118,7 @@
         <aside class="hero__side" aria-label="Portfolio status">
           <div class="flip-word" data-words='["DESIGN","MOTION"]' aria-label="Design, motion">
             <div class="flip-word__topline">
-              <span>Now looping</span>
+              <span>Motion loop</span>
               <span class="flip-word__counter" aria-hidden="true">01 / 02</span>
             </div>
             <div class="flip-word__matrix" aria-hidden="true"></div>
