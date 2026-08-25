@@ -444,40 +444,6 @@ h2 {
   font-size: clamp(1.35rem, 2.1vw, 2.25rem);
 }
 
-.static-project-row {
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.static-project-row .tile {
-  min-height: auto;
-  padding: 16px;
-}
-
-.static-project-row .project-card {
-  gap: 12px;
-}
-
-.static-project-row .project-card span {
-  margin-bottom: 12px;
-}
-
-.static-project-row .tile h3 {
-  font-size: clamp(1.05rem, 1.55vw, 1.65rem);
-  line-height: 1.02;
-}
-
-.static-project-row .tile p {
-  font-size: clamp(0.78rem, 0.95vw, 0.95rem);
-  line-height: 1.45;
-}
-
-.static-project-row .project-media img {
-  aspect-ratio: 16 / 9;
-}
-
 .project-media {
   border: 1px solid var(--line);
   background: var(--panel);
@@ -731,10 +697,6 @@ h2 {
     grid-column: 1 / -1;
     grid-row: auto;
     aspect-ratio: 16 / 10;
-  }
-
-  .static-project-row {
-    grid-template-columns: 1fr;
   }
 
   .tile span {
