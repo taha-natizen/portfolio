@@ -24,6 +24,7 @@ a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset
 .pad{padding-left:max(2.2vw,16px);padding-right:max(2.2vw,16px)}
 .mute{color:var(--mute)}
 img{display:block;max-width:100%}
+[hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -98,7 +99,11 @@ img{display:block;max-width:100%}
 .vs .f{aspect-ratio:4/5;border:0}
 .it video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
 .it:hover video{transform:scale(1.03)}
-.ov .r video{width:100%;height:100%;object-fit:contain;background:#000}
+.ov .r{position:relative;background:#000}
+.ov .r img,.ov .r video{width:100%;height:100%;object-fit:contain;display:block}
+.ov.page .r{background:var(--ph)}
+.ov .x{position:fixed;top:14px;right:14px;z-index:60;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;font:300 30px/1 Inter,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.ov .x:hover{background:rgba(0,0,0,.85);text-decoration:none}
 </style>
 <style>
 .cw{position:relative;min-width:0}
@@ -162,7 +167,6 @@ body.edit .edt{background:var(--ink);color:var(--bg)}
     </div>
   </div>
   <div class="mosaic" id="gv"></div>
-  <p class="adm"><button type="button" class="addb" data-add="viteal">+ Add visual</button> <button type="button" class="addb" data-add="vfilms">+ Add video</button></p>
 
   <div class="bb">
     <div class="bbh"><p>Brand book<br><span class="mute">Brand Guidelines v6.0 · 24 pages</span></p><p class="mute bbn"><button type="button" class="lnk" id="bbp" aria-label="Previous pages">Previous</button> / <button type="button" class="lnk" id="bbx" aria-label="Next pages">Next</button></p></div>
@@ -185,13 +189,11 @@ body.edit .edt{background:var(--ink);color:var(--bg)}
     </div>
   </div>
   <div class="mosaic m3" id="gs"></div>
-  <p class="adm"><button type="button" class="addb" data-add="solstice">+ Add Solstice work</button></p>
 </section>
 
 <section class="proj pad" id="more" hidden>
   <div class="ph"><p>Mordiem<br><span class="mute">AI model API</span></p><p class="mute">Simple motion content · 2026</p><p class="d">Quick, clean motion for social: kinetic type, one idea per frame, the brand’s blue as the only accent. The kind of content that can be turned around in a day.</p></div>
   <div class="mosaic m3" id="gm"></div>
-  <p class="adm"><button type="button" class="addb" data-add="more">+ Add post</button></p>
 </section>
 </div>
 
@@ -291,6 +293,7 @@ body.edit .edt{background:var(--ink);color:var(--bg)}
     <div><p class="cl" id="ovc"></p><h2 id="ovt"></h2><div class="meta"><p id="ovd"></p><span class="n" id="ovn"></span></div></div>
   </div>
   <div class="r"><img id="ovi" alt=""><video id="ovv" controls loop playsinline hidden></video></div>
+  <button type="button" class="x" id="ovx" aria-label="Close">&times;</button>
 </div>
 
 <script>
@@ -349,7 +352,7 @@ const groups={};
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('img/')||u.startsWith('vid/')||u.startsWith('https://'))?u:'';
 const media=w=>w.vid?`<video src="${esc(safe(w.vid))}"${w.img?` poster="${esc(safe(w.img))}"`:''} muted loop playsinline preload="${w.img?'none':'metadata'}" aria-label="${esc(w.t)}"></video>`:`<img src="${esc(safe(w.img))}" alt="${esc(w.t)}" loading="lazy">`;
-const card=(w,g,i)=>`<div class="cw"><button class="it" type="button" data-g="${g}" data-i="${i}"><div class="f"${w.ar?` style="aspect-ratio:${w.ar}"`:''}>${media(w)}</div><span class="c">${esc(w.t)}<br><span class="mute">${esc(w.k)}</span></span></button>${g==='book'?'':`<button type="button" class="del" data-k="${esc(w.key)}">Delete</button>`}</div>`;
+const card=(w,g,i)=>`<div class="cw"><button class="it" type="button" data-g="${g}" data-i="${i}"><div class="f"${w.ar?` style="aspect-ratio:${w.ar}"`:''}>${media(w)}</div><span class="c">${esc(w.t)}<br><span class="mute">${esc(w.k)}</span></span></button></div>`;
 const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
 const render=()=>{
  for(const g of ['viteal','vfilms','solstice','more']){
@@ -379,7 +382,7 @@ const pad=n=>String(n).padStart(2,'0');
 const show=i=>{const list=groups[G];if(!list.length)return;cur=(i+list.length)%list.length;const w=list[cur];$('ovc').textContent=w.c+(w.k?' · '+w.k:'');$('ovt').textContent=w.t;$('ovd').textContent=w.d;$('ovn').textContent=pad(cur+1)+'/'+pad(list.length);const V2=$('ovv'),I2=$('ovi');if(w.vid){I2.hidden=true;V2.hidden=false;V2.src=safe(w.vid);if(w.img)V2.poster=safe(w.img);else V2.removeAttribute('poster');V2.muted=false;V2.play().catch(()=>{V2.muted=true;V2.play().catch(()=>{})})}else{V2.pause();V2.hidden=true;V2.removeAttribute('src');I2.hidden=false;I2.src=safe(w.img);I2.alt=w.t;}ov.classList.toggle('page',!!w.pg);};
 const open=(g,i)=>{last=document.activeElement;G=g;show(i);ov.hidden=false;ov.classList.add('on');document.body.style.overflow='hidden';$('close').focus();};
 const close=()=>{$('ovv').pause();ov.classList.remove('on');ov.hidden=true;document.body.style.overflow='';last&&last.focus();};
-$('close').addEventListener('click',close);$('prev').addEventListener('click',()=>show(cur-1));$('next').addEventListener('click',()=>show(cur+1));$('ovi').addEventListener('click',()=>show(cur+1));
+$('close').addEventListener('click',close);$('ovx').addEventListener('click',close);ov.querySelector('.r').addEventListener('click',e=>{if(e.target===e.currentTarget)close();});$('prev').addEventListener('click',()=>show(cur-1));$('next').addEventListener('click',()=>show(cur+1));$('ovi').addEventListener('click',()=>show(cur+1));
 document.addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
 let db=null,assets=null;
 const all=()=>Object.values(groups).flat();
