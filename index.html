@@ -1,452 +1,404 @@
-﻿<!doctype html>
-<html lang="ru">
-  <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-      name="description"
-      content="Minimal portfolio for a creative marketer and UGC creator."
-    >
-    <title>Creative Marketer / UGC Creator</title>
-    <link rel="stylesheet" href="styles.css?v=20260824-hero-motion">
-    <style>
-      .flip-word__matrix {
-        display: grid;
-        grid-auto-rows: 1fr;
-        gap: clamp(3px, 0.55vw, 7px);
-        width: 100%;
-        min-height: clamp(112px, 13vw, 154px);
-        padding: clamp(8px, 1.5vw, 16px);
-        background: #020202;
-        border: 1px solid rgba(247, 247, 242, 0.14);
-        perspective: 500px;
-      }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alisa Savina Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Inter+Tight:wght@400;500&family=Azeret+Mono:wght@400;500&display=swap">
+<style>
+/* VOICE quiet studio index, the work does the talking
+   IDEA a designer's index page: small type in columns, one block per project, a frame opens to a split viewer
+   PICTURE the real work: Viteal campaign and packaging frames, Solstice motion frames
+   COLOUR white, ink #111, grey #8a8a8a; Viteal's own accents only inside its brand panel; night #0c0c0c
+   TYPE Inter Tight 500 for the few large lines + Inter 13–15px; Azeret Mono inside the Viteal panel
+   LAYOUT header as four small columns, project index, then each project as a header row and its own grid */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c0c0c);--ink:light-dark(#111111,#ededed);--mute:light-dark(#8a8a8a,#7d7d7d);--line:light-dark(#ebebeb,#222222);--ph:light-dark(#f1f1f1,#161616)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:56px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.pad{padding-left:max(2.2vw,16px);padding-right:max(2.2vw,16px)}
+.mute{color:var(--mute)}
+img{display:block;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
 
-      .flip-word__topline {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 16px !important;
-        margin-bottom: 12px !important;
-        color: rgba(245, 164, 239, 0.92) !important;
-        font-family: "Courier New", "Lucida Console", monospace !important;
-        font-size: 0.68rem !important;
-        line-height: 1 !important;
-        letter-spacing: 0.08em !important;
-        text-transform: uppercase !important;
-      }
+<style>
+.top{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:18px;padding-bottom:18px}
+.top p{margin:0}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 14px}
+@media(max-width:700px){.top{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:14px}}
+</style>
+<header class="top pad" id="top">
+  <p><a href="#top">Alisa Savina</a><br><span class="mute">Creative Marketer</span></p>
+  <nav><a href="#work">Work</a><a href="#personal">Personal</a><a href="#info">Info</a></nav>
+  <p><a href="mailto:alisa.savina.02@outlook.com">alisa.savina.02@outlook.com</a><br><a href="https://t.me/AIpersonn">Telegram @AIpersonn</a></p>
+  <p>Prague, Czechia<br><span class="mute">Open to roles and freelance</span></p>
+</header>
 
-      .flip-word__topline span:first-child {
-        color: rgba(247, 247, 242, 0.62) !important;
-      }
+<style>
+.lead{padding-top:clamp(56px,10vw,140px);padding-bottom:clamp(40px,6vw,80px)}
+.lead h1{font:400 clamp(28px,3.6vw,50px)/1.08 "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;margin:0;max-width:21em;text-wrap:balance}
+.lead h1 span{color:var(--mute)}
+.idx{list-style:none;margin:clamp(36px,5vw,64px) 0 0;padding:0;border-top:1px solid var(--line)}
+.idx li{border-bottom:1px solid var(--line)}
+.idx a{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:11px 0}
+.idx a:hover{text-decoration:none}
+.idx a:hover span:first-child{text-decoration:underline;text-underline-offset:3px}
+.idx span:not(:first-child){color:var(--mute)}
+@media(max-width:700px){.idx a{grid-template-columns:minmax(0,1fr) auto}.idx span:nth-child(2),.idx span:nth-child(3){display:none}}
+</style>
+<section class="lead pad">
+  <h1>Brand, content and motion for product launches. <span>Most recently a supplement brand for Viteal and campaigns for crypto products at a Web3 and AI agency in Prague.</span></h1>
+  <ul class="idx">
+    <li><a href="#viteal"><span>Viteal</span><span>Brand and product system</span><span>Packaging, campaign, Instagram</span><span>2026</span></a></li>
+    <li><a href="#solstice"><span>Solstice</span><span>Agency, Web3 and AI</span><span>Campaign motion</span><span>2026</span></a></li>
+    <li><a href="#more"><span>Mordiem</span><span>AI model API</span><span>Simple motion content</span><span>2026</span></a></li>
+    <li><a href="#personal"><span>Personal projects</span><span>Instagram, AI video, tools</span><span>Growth experiments</span><span>2026</span></a></li>
+    <li><a href="#info"><span>Solana Community Prague</span><span>Co-organizer</span><span>Events and visuals</span><span>2024–2025</span></a></li>
+  </ul>
+</section>
 
-      .flip-word__counter {
-        color: #f5a4ef !important;
-        font-family: "Courier New", "Lucida Console", monospace !important;
-        font-size: 0.68rem !important;
-        letter-spacing: 0.08em !important;
-      }
+<style>
+.proj{border-top:1px solid var(--line);padding-top:18px;padding-bottom:clamp(64px,9vw,120px)}
+.ph{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:28px}
+.ph p{margin:0}
+.ph .d{grid-column:span 2;max-width:40em}
+.grid{display:grid;gap:36px 12px}
+.g5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.it{display:block;border:0;padding:0;margin:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%}
+.it .f{background:var(--ph);overflow:hidden}
+.v .f{aspect-ratio:4/5}
+.s .f{aspect-ratio:16/10}
+.it img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.it:hover img{transform:scale(1.03)}
+.it .c{display:block;margin-top:8px}
+@media(max-width:1000px){.g5{grid-template-columns:repeat(3,minmax(0,1fr))}.ph{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ph .d{grid-column:1/-1}}
+@media(max-width:520px){.g5{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.s.g5{grid-template-columns:minmax(0,1fr)}}
+</style>
+<style>
+.ph .d p{margin:0}
+.lnk{border:0;background:none;padding:4px 0;font:inherit;color:inherit;cursor:pointer}
+.lnk:hover{text-decoration:underline;text-underline-offset:3px}
+.more{margin:14px 0 0}
+.bb{margin-top:clamp(48px,6vw,80px)}
+.bbh{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:14px}
+.bbh p{margin:0}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;scrollbar-width:thin}
+.strip .it{flex:0 0 clamp(150px,16vw,220px);scroll-snap-align:start}
+.strip .f{aspect-ratio:595/842;border:1px solid var(--line)}
+.strip .c{font-size:13px}
+.vs .it{flex-basis:clamp(160px,17vw,240px)}
+.vs .f{aspect-ratio:4/5;border:0}
+.it video{display:block;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.it:hover video{transform:scale(1.03)}
+.ov .r video{width:100%;height:100%;object-fit:contain;background:#000}
+</style>
+<style>
+.cw{position:relative;min-width:0}
+.feat{margin:0 0 clamp(28px,4vw,48px)}
+.feat .fl{margin:0 0 12px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fg .f{aspect-ratio:16/9}
+.fg .c{display:block;margin-top:10px;font-size:15px}
+.fn{margin:14px 0 0;max-width:46em}
+.fn p{margin:0 0 10px}
+.fn b{font-weight:500}
+@media(max-width:700px){.fg{grid-template-columns:minmax(0,1fr)}}
 
-      .flip-disk {
-        display: block;
-        width: 100%;
-        aspect-ratio: 1;
-        border: 1px solid rgba(247, 247, 242, 0.2);
-        border-radius: 50%;
-        background: rgba(247, 247, 242, 0.04);
-        box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.3);
-        transform: rotateX(0deg) scale(0.84);
-        transition:
-          background 520ms cubic-bezier(0.22, 1, 0.36, 1),
-          border-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
-          box-shadow 520ms cubic-bezier(0.22, 1, 0.36, 1),
-          transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
-        transition-delay: var(--delay);
-      }
+.mosaic{column-count:6;column-gap:10px}
+.mosaic.m3{column-count:3}
+.mosaic .cw{break-inside:avoid;margin:0 0 10px;display:block}
+.mosaic .it{position:relative;display:block}
+.mosaic .f{aspect-ratio:auto}
+.mosaic .f img,.mosaic .f video{height:auto;display:block;width:100%}
+.mosaic .c{position:absolute;left:0;right:0;bottom:0;margin:0;padding:22px 10px 8px;font-size:12px;line-height:1.3;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:opacity .25s}
+.mosaic .c .mute{color:rgba(255,255,255,.75)}
+.mosaic .it:hover .c,.mosaic .it:focus-visible .c{opacity:1}
+@media(hover:none){.mosaic .c{opacity:1}}
+@media(max-width:1000px){.mosaic{column-count:4}.mosaic.m3{column-count:2}}
+@media(max-width:700px){.mosaic{column-count:3}}
+@media(max-width:440px){.mosaic{column-count:2}.mosaic.m3{column-count:1}}
 
-      .flip-disk.is-on {
-        border-color: #f5a4ef;
-        background: #f5a4ef;
-        box-shadow:
-          0 0 10px rgba(245, 164, 239, 0.45),
-          inset 0 0 0 1px rgba(255, 255, 255, 0.35);
-        transform: rotateX(180deg) scale(1);
-      }
+.grid.sm{grid-template-columns:repeat(auto-fill,minmax(120px,170px));gap:24px 10px}
+.grid.sm .c{font-size:13px}
+@media(max-width:520px){.grid.sm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.strip .cw{flex:0 0 clamp(150px,16vw,220px);scroll-snap-align:start}
+.strip.vs .cw{flex-basis:clamp(160px,17vw,240px)}
+.strip .it{flex:none}
+.adm{display:none;margin:14px 0 0}
+body.edit .adm{display:block}
+.addb,.del,.edt{font:inherit;font-size:13px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:34px;cursor:pointer}
+.addb:hover,.edt:hover{background:var(--ink);color:var(--bg)}
+.del{display:none;position:absolute;top:8px;right:8px;z-index:2;padding:4px 10px;min-height:30px;background:#fff;color:#b00020;border-color:#b00020}
+body.edit .del{display:block}
+.edt{position:fixed;right:16px;bottom:16px;z-index:40;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+body.edit .edt{background:var(--ink);color:var(--bg)}
+.dlg{border:1px solid var(--line);border-radius:14px;padding:22px;width:min(440px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+.dlg::backdrop{background:rgba(0,0,0,.35)}
+.dlg h2{font:500 22px/1.1 "Inter Tight",Inter,sans-serif;margin:0 0 16px}
+.dlg label{display:block;font-size:13px;color:var(--mute);margin:12px 0 4px}
+.dlg input,.dlg textarea,.dlg select{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.dlg textarea{min-height:76px;resize:vertical}
+.dlg .row{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.dlg .msg{font-size:13px;color:var(--mute);min-height:18px;margin:10px 0 0}
+.dlg .pv{margin-top:10px;max-height:160px;display:none}
+.dlg .pv img,.dlg .pv video{max-height:160px;max-width:100%}
+</style>
+<div id="work">
+<section class="proj pad" id="viteal">
+  <div class="ph">
+    <p>Viteal<br><span class="mute">Supplement brand, Czech Republic</span></p>
+    <p class="mute">Brand guidelines, packaging, campaign, Instagram · 2026</p>
+    <div class="d">
+      <p>Viteal is a range of five numbered supplements: Multi, Rest, Omega, Lock-in and Magnesium. The brief was a pack that stays calm, information-led and recognisable across the whole range.</p>
+      <p style="margin-top:10px">The answer is one fixed package (amber glass, black cap, matte paper label) with a single soft organic accent per product and the number first. I wrote it down as a 24-page brand book covering wordmark, colour, Azeret Mono type, label construction, Czech label copy and print release, then carried it into product visuals in Czech and English, a launch campaign and Instagram carousels.</p>
+    </div>
+  </div>
+  <div class="mosaic" id="gv"></div>
+  <p class="adm"><button type="button" class="addb" data-add="viteal">+ Add visual</button> <button type="button" class="addb" data-add="vfilms">+ Add video</button></p>
 
-      .flip-word__live {
-        position: absolute !important;
-        width: 1px !important;
-        height: 1px !important;
-        overflow: hidden !important;
-        clip: rect(0, 0, 0, 0) !important;
-        white-space: nowrap !important;
-      }
-    </style>
-  </head>
-  <body>
-    <header class="site-header">
-      <a class="brand" href="#home" aria-label="Back to top">AS</a>
-      <nav class="nav" aria-label="Main navigation">
-        <a href="#about">About</a>
-        <a href="#work">Work</a>
-        <a href="#life">Life</a>
-        <a href="#services">Services</a>
-        <a href="#contact">Contact</a>
-      </nav>
-    </header>
+  <div class="bb">
+    <div class="bbh"><p>Brand book<br><span class="mute">Brand Guidelines v6.0 · 24 pages</span></p><p class="mute bbn"><button type="button" class="lnk" id="bbp" aria-label="Previous pages">Previous</button> / <button type="button" class="lnk" id="bbx" aria-label="Next pages">Next</button></p></div>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
 
-    <main id="home">
-      <section class="hero">
-        <div class="hero__meta">
-          <span>Creative strategy</span>
-          <span>Visual systems</span>
-          <span>AI / code / content</span>
-          <span>Culture-led ideas</span>
-        </div>
+<section class="proj pad" id="solstice">
+  <div class="ph">
+    <p>Solstice<br><span class="mute">Web3 and AI agency, Prague</span></p>
+    <p class="mute">Campaign motion · 2026</p>
+    <p class="d">Launch and campaign motion for a crypto yield protocol and its products, strcUSX and SLX: product reveals, explainers for tranches and vaults, giveaway loops and a litepaper drop.</p>
+  </div>
+  <div class="feat">
+    <p class="fl">Featured<br><span class="mute">Two AI cartoon shorts, about 30 seconds each</span></p>
+    <div class="fg" id="gsf"></div>
+    <div class="fn">
+      <p>strcUSX is a Solana product built on the income of Strategy’s STRC preferred stock. Users deposit USX and choose one of two slices of the same income: a <b>senior</b> slice that is paid first and protected, or a <b>junior</b> slice that earns more but takes losses first. That idea is hard to sell in a tweet, so the job was to make it visible.</p>
+      <p><b>Strategy Cat</b> explains where the yield comes from: STRC dividends. <b>Senior Cat</b> explains the split between the senior and junior slices and who is paid first and who takes the risk. They are the most time-intensive pieces in this set.</p>
+    </div>
+  </div>
+  <div class="mosaic m3" id="gs"></div>
+  <p class="adm"><button type="button" class="addb" data-add="solstice">+ Add Solstice work</button></p>
+</section>
 
-        <div class="hero__main">
-          <p class="eyebrow">Creative marketer / designer / UGC creator</p>
-          <h1>Creative strategy, design taste, content with a pulse.</h1>
-          <p class="hero__text">
-            I’m Alisa, a Czechia-based creative working across campaigns,
-            motion, social content and new digital products. I connect sharp
-            visuals with audience logic, AI-assisted workflows and ideas that
-            feel native to culture, not pasted onto it.
-          </p>
-        </div>
+<section class="proj pad" id="more" hidden>
+  <div class="ph"><p>Mordiem<br><span class="mute">AI model API</span></p><p class="mute">Simple motion content · 2026</p><p class="d">Quick, clean motion for social: kinetic type, one idea per frame, the brand’s blue as the only accent. The kind of content that can be turned around in a day.</p></div>
+  <div class="mosaic m3" id="gm"></div>
+  <p class="adm"><button type="button" class="addb" data-add="more">+ Add post</button></p>
+</section>
+</div>
 
-        <aside class="hero__side" aria-label="Portfolio status">
-          <div class="flip-word" data-words='["DESIGN","MOTION"]' aria-label="Design, motion">
-            <div class="flip-word__topline">
-              <span>Motion loop</span>
-              <span class="flip-word__counter" aria-hidden="true">01 / 02</span>
-            </div>
-            <div class="flip-word__matrix" aria-hidden="true"></div>
-            <span class="sr-only flip-word__live" aria-live="polite">DESIGN</span>
-          </div>
-          <div class="status-panel">
-            <span>Focus</span>
-            <strong>RANGE</strong>
-            <small>strategy / design / motion</small>
-          </div>
-          <p>Portfolio / personal system / v.01</p>
-        </aside>
-      </section>
+<style>
+.sec{border-top:1px solid var(--line);padding-top:18px;padding-bottom:clamp(64px,9vw,120px)}
+.rows{border-top:1px solid var(--line);margin-top:28px}
+.pr{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 16px;padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.pr p{margin:0}
+.pr .d{grid-column:span 2;max-width:40em}
+@media(max-width:800px){.pr{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pr .d{grid-column:1/-1}}
+</style>
+<section class="sec pad" id="personal">
+  <p style="margin:0">Personal projects<br><span class="mute">Formats I test before clients ask for them</span></p>
+  <div class="rows">
+    <article class="pr"><p>Instagram growth lab<br><a class="mute" href="https://www.instagram.com/lauracgazz/">@lauracgazz</a></p><p class="mute">Nov 2026 – now</p><p class="d">Moved the account from game clips to an original recurring AI cartoon character, an Italian “mafia grandma” with a grumpy Scottish Fold cat, after testing and dropping formats on performance. Every reel made end to end: concept, script, AI video, captions, scheduling. <span class="mute">OpenArt, Gemini Omni, Buffer.</span></p></article>
+    <article class="pr"><p>AI UGC video ads</p><p class="mute">Nov 2026 – now</p><p class="d">A production line for realistic AI-generated UGC-style ads for Instagram, aiming at 10 to 25 videos a day. Video model chosen through side-by-side tests, prompts planned to keep generation costs low. <span class="mute">OpenArt, Gemini Omni.</span></p></article>
+    <article class="pr"><p>SMM automation app</p><p class="mute">Nov 2026</p><p class="d">Designed and built with Claude Code: an app that runs faceless fan pages, with trend research in Grok, AI agents for Instagram tasks and publishing through Buffer. Dry-run by default, so nothing goes live without approval. <span class="mute">Claude Code, Grok, Buffer.</span></p></article>
+  </div>
+</section>
 
-      <section id="about" class="section section--split">
-        <div class="section__label">About</div>
-        <div class="section__content">
-          <h2>Alisa</h2>
-          <div class="about-lines">
-            <p>
-              Designer in a young modern agency, currently working with large
-              crypto projects, emerging tech products and the kind of digital
-              worlds where details actually matter.
-            </p>
-            <p>
-              I speak English, Russian and Czech. I’m open, funny, street,
-              curious, and very into asking the extra question before pretending
-              everything is obvious.
-            </p>
-          </div>
-        </div>
-      </section>
+<style>
+.info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 16px;margin-top:28px}
+.info .ph1 img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:grayscale(1)}
+.info .txt{grid-column:2/5;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 16px;align-content:start}
+.info .about{grid-column:1/-1;font:400 clamp(19px,1.8vw,24px)/1.35 "Inter Tight",Inter,sans-serif;letter-spacing:-.015em;margin:0;max-width:30em}
+.info h2{font:inherit;color:var(--mute);margin:0 0 8px}
+.info ul{list-style:none;margin:0;padding:0}
+.info li{margin-bottom:8px}
+.info li span{display:block;color:var(--mute)}
+.ph2{grid-column:1/-1}
+.ph2 img{width:100%;aspect-ratio:16/7;object-fit:cover}
+.ph2 p{margin:8px 0 0}
+@media(max-width:900px){.info{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.info .txt{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.info .txt{grid-template-columns:minmax(0,1fr)}.info .ph1{grid-column:1/-1}}
+</style>
+<section class="sec pad" id="info">
+  <p style="margin:0">Info</p>
+  <div class="info">
+    <figure class="ph1" style="margin:0"><img src="img/alisa.webp" alt="Alisa Savina, black and white portrait" loading="lazy"></figure>
+    <div class="txt">
+      <p class="about">I’m a creative marketer in Prague. I mix visual design with audience strategy and AI-assisted workflows, and turn product launches into content people stop for.</p>
+      <div><h2>Experience</h2><ul>
+        <li>Creative Marketer, Motion<span>Web3 and AI agency, Prague · now</span></li>
+        <li>Brand and content<span>Viteal · 2026</span></li>
+        <li>Co-organizer<span>Solana Community Prague · 2024–2025</span></li>
+      </ul></div>
+      <div><h2>Capabilities</h2><ul>
+        <li>Brand systems and packaging visuals</li><li>Campaign concepts and launch content</li><li>Motion design</li><li>Social strategy, carousels, UGC</li><li>AI video, prompt design, AI agents</li>
+      </ul></div>
+      <div><h2>Tools and languages</h2><ul>
+        <li>Figma, OpenArt, Gemini, Claude Code, Grok, Buffer, Notion</li><li>English, Russian, Czech</li>
+      </ul><h2 style="margin-top:20px">Off screen</h2><ul><li>Muay Thai and boxing, fashion, sport, travel</li></ul></div>
+    </div>
+  </div>
+</section>
 
-      <section id="work" class="section">
-        <div class="section-head">
-          <div class="section__label">Work</div>
-          <div class="section-title">
-            <h2>Projects / motion archive</h2>
-            <p class="section-note">
-              A few examples, not the whole archive. Overall, I work across
-              landing pages, announcements, social posts and motion pieces.
-            </p>
-          </div>
-        </div>
-        <div class="grid work-grid">
-          <article class="tile tile--large project-card project-card--feature">
-            <div class="project-media project-media--contain">
-              <video class="loop-video" src="assets/project-strcusx-match-preview.mp4" poster="assets/project-strcusx-match-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated Solstice strcUSX web match preview without sound"></video>
-            </div>
-            <span>01</span>
-            <h3>strcUSX web match</h3>
-            <p>
-              Web-match motion piece with a stronger visual hook, campaign
-              texture and a launch-ready Solstice system frame.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-0707-strategy-preview.mp4" poster="assets/project-0707-strategy-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Short Solstice strcUSX promo cut with Strategy collaboration context"></video>
-            </div>
-            <span>02</span>
-            <h3>strcUSX Strategy promo</h3>
-            <p>
-              Promo cut for the strcUSX product story with Strategy in the
-              frame: warm credit-world visuals, premium character energy and a
-              campaign-ready social loop.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-senior-junior-preview.mp4" poster="assets/project-senior-junior-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated senior and junior tranche strategy visual for strcUSX"></video>
-            </div>
-            <span>03</span>
-            <h3>Senior / junior strategy</h3>
-            <p>
-              Motion concept for the two-tranche strcUSX structure: senior sits
-              higher in the claim order with cleaner yield and lower risk
-              exposure, while junior takes first-loss volatility and earns the
-              residual upside when the strategy performs.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-162-preview.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Animated preview for a validator infrastructure motion project"></video>
-            </div>
-            <span>04</span>
-            <h3>Validator infrastructure reveal</h3>
-            <p>
-              A short reveal built around technical trust: zero slashing,
-              validator infrastructure and a clean multi-chain landing.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-192-preview.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Animated preview for a Solstice final chance campaign motion project"></video>
-            </div>
-            <span>05</span>
-            <h3>Final chance campaign</h3>
-            <p>
-              A focused campaign loop with reward messaging, soft brand motion
-              and a clear social announcement frame.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-151-preview.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Animated preview for a Solstice yield project"></video>
-            </div>
-            <span>06</span>
-            <h3>Solstice yield story</h3>
-            <p>
-              A short motion piece for a crypto product narrative: clean,
-              bright, direct and built around a fast visual hook.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-184-preview.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Animated preview for a Solstice giveaway live motion project"></video>
-            </div>
-            <span>07</span>
-            <h3>Giveaway live visual</h3>
-            <p>
-              A warmer Solstice announcement piece: bright reveal, campaign
-              energy and a clean reward-focused landing frame.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-077-preview.mp4" autoplay loop muted playsinline preload="metadata" aria-label="Animated preview for a Solstice SLX litepaper motion project"></video>
-            </div>
-            <span>08</span>
-            <h3>SLX litepaper drop</h3>
-            <p>
-              A clean announcement loop for the SLX litepaper: editorial
-              motion, product context and a polished launch-frame feel.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-202-preview.mp4" poster="assets/project-202-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated Solstice product system campaign preview"></video>
-            </div>
-            <span>09</span>
-            <h3>Solstice product system</h3>
-            <p>
-              Short campaign motion for a product ecosystem: clean structure,
-              soft depth and a quick read for social-first launch content.
-            </p>
-          </article>
-          <article class="tile project-card">
-            <div class="project-media">
-              <video class="loop-video" src="assets/project-205-preview.mp4" poster="assets/project-205-poster.jpg" autoplay loop muted playsinline preload="metadata" aria-label="Animated Solstice one vault strategy campaign preview"></video>
-            </div>
-            <span>10</span>
-            <h3>One vault strategy loop</h3>
-            <p>
-              Compact product campaign motion with a clean brand system,
-              readable strategy message and a polished social landing frame.
-            </p>
-          </article>
-        </div>
-      </section>
+<style>
+.foot{border-top:1px solid var(--line);padding-top:18px;padding-bottom:22px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.foot p{margin:0}
+.mail{padding-top:clamp(48px,8vw,110px);padding-bottom:clamp(24px,3vw,40px)}
+.mail a{font:400 clamp(30px,6.4vw,96px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;overflow-wrap:anywhere}
+@media(max-width:700px){.foot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="mail pad"><p class="mute" style="margin:0 0 14px">Get in touch</p><a href="mailto:alisa.savina.02@outlook.com">alisa.savina.02@outlook.com</a></section>
+<footer class="foot pad">
+  <p>© 2026 Alisa Savina</p>
+  <p><a href="https://t.me/AIpersonn">Telegram</a></p>
+  <p>Prague</p>
+  <p><a href="#top">Back to top</a></p>
+</footer>
 
-      <section id="life" class="section">
-        <div class="section-head">
-          <div class="section__label">Life</div>
-          <h2>Outside the file</h2>
-        </div>
-        <div class="grid life-grid">
-          <article class="tile tile--media community-card">
-            <div class="community-media" aria-label="Solana Community Prague archive">
-              <video src="assets/solana-community-prague.mp4" poster="assets/solana-community-prague-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-              <img src="assets/solana-community-prague-01.jpg" alt="Solana Community Prague meetup presentation">
-              <img src="assets/solana-community-prague-02.jpg" alt="Prague crypto cafe with neon lights">
-              <img src="assets/solana-community-prague-03.jpg" alt="Alisa at a community meetup">
-            </div>
-            <div class="community-copy">
-              <span>Community</span>
-              <h3>Solana Community Prague</h3>
-              <p>
-                I help organize a Web3 room in Prague where builders, creatives
-                and crypto-curious people meet IRL. It is where my design path
-                first got loud: logos, posts, visual bits, taking initiative
-                before I had the title.
-              </p>
-              <div class="community-facts" aria-label="Community work highlights">
-                <small>Organizer energy</small>
-                <small>Event visuals</small>
-                <small>Posts / logo bits</small>
-                <small>Web3 network</small>
-              </div>
-              <p>
-                Small start, bigger level now: I bring that same curiosity into
-                larger Web3 campaigns at a marketing agency, with sharper taste,
-                better systems and more nerve.
-              </p>
-            </div>
-          </article>
-          <article class="tile tile--media tile--dotted tile--life-feature">
-            <div class="hobby-media">
-              <img src="assets/muay-thai-full-frame-hud.gif" alt="Black and white GIF of a Muay Thai training frame with a soft interface overlay">
-            </div>
-            <span>Muay Thai</span>
-            <h3>Technique over noise</h3>
-            <p>
-              I love classical boxing and Muay Thai. To me it’s a beautiful
-              martial art built on precision, timing and control.
-            </p>
-          </article>
-          <article class="tile">
-            <span>Taste</span>
-            <h3>Fashion, sport, systems</h3>
-            <p>
-              I’m drawn to fashion, sport, digital culture and anything with a
-              strong visual code and a little edge.
-            </p>
-          </article>
-          <article class="tile">
-            <span>Future</span>
-            <h3>Move, learn, bring it back</h3>
-            <p>
-              I don’t want to be tied to one place. I want to travel, attend
-              conferences, collect new experience and bring fresh signals back
-              into the work.
-            </p>
-          </article>
-        </div>
-      </section>
+<style>
+.ov{position:fixed;inset:0;z-index:50;display:none;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--bg)}
+.ov.on{display:grid;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.ov .l{display:flex;flex-direction:column;justify-content:space-between;padding:18px max(2.2vw,16px) 26px}
+.ov .bar{display:flex;justify-content:space-between;gap:16px}
+.ov button{border:0;background:none;color:inherit;font:inherit;padding:6px 0;cursor:pointer;min-height:32px}
+.ov button:hover{text-decoration:underline;text-underline-offset:3px}
+.ov .cl{color:var(--mute);margin:0 0 10px}
+.ov h2{font:500 clamp(28px,3.4vw,52px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;text-transform:uppercase;margin:0 0 16px;text-wrap:balance}
+.ov .meta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:end}
+.ov .meta p{margin:0;max-width:30em}
+.ov .n{font:500 clamp(28px,3.4vw,52px)/1 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.ov .r{background:var(--ph);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ov .r img{width:100%;height:100%;object-fit:contain}
+.ov.page .r{padding:clamp(16px,3vw,40px)}
+.ov.page .r img{filter:drop-shadow(0 2px 12px rgba(0,0,0,.12))}
+@media(max-width:800px){.ov{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.ov .r{order:-1}.ov .l{gap:28px}}
+</style>
 
-      <section id="services" class="section section--split">
-        <div class="section__label">Services</div>
-        <div class="section__content">
-          <h2>Current toolkit</h2>
-          <ul class="service-list">
-            <li><span>Product design</span><small>interfaces, visual systems, layouts, flows and detail work in Figma</small></li>
-            <li><span>Creative research</span><small>asking better questions, reading the room, finding references and new angles</small></li>
-            <li><span>Digital culture</span><small>crypto, AI, fashion, sport, campaigns and the signals between them</small></li>
-          </ul>
-        </div>
-      </section>
 
-      <section id="contact" class="section contact">
-        <div>
-          <div class="section__label">Contact</div>
-          <h2>Say hi, send a brief, start weird.</h2>
-        </div>
-        <div class="contact__links">
-          <a href="mailto:alisa.savina.02@outlook.com">alisa.savina.02@outlook.com</a>
-          <a href="https://t.me/AIpersonn" target="_blank" rel="noreferrer">Telegram / @AIpersonn</a>
-        </div>
-      </section>
-    </main>
-    <script>
-      const loopVideos = document.querySelectorAll(".loop-video");
 
-      const flipWord = document.querySelector(".flip-word");
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt" hidden>
+  <div class="l">
+    <div class="bar"><button id="close" type="button">Index</button><span><button id="prev" type="button">Previous</button> / <button id="next" type="button">Next</button></span></div>
+    <div><p class="cl" id="ovc"></p><h2 id="ovt"></h2><div class="meta"><p id="ovd"></p><span class="n" id="ovn"></span></div></div>
+  </div>
+  <div class="r"><img id="ovi" alt=""><video id="ovv" controls loop playsinline hidden></video></div>
+</div>
 
-      if (flipWord) {
-        const words = JSON.parse(flipWord.dataset.words);
-        const matrix = flipWord.querySelector(".flip-word__matrix");
-        const counter = flipWord.querySelector(".flip-word__counter");
-        const live = flipWord.querySelector(".flip-word__live");
-        const glyphs = {
-          A: ["01110", "10001", "10001", "11111", "10001", "10001", "10001"],
-          C: ["01111", "10000", "10000", "10000", "10000", "10000", "01111"],
-          D: ["11110", "10001", "10001", "10001", "10001", "10001", "11110"],
-          E: ["11111", "10000", "10000", "11110", "10000", "10000", "11111"],
-          G: ["01111", "10000", "10000", "10111", "10001", "10001", "01111"],
-          I: ["11111", "00100", "00100", "00100", "00100", "00100", "11111"],
-          K: ["10001", "10010", "10100", "11000", "10100", "10010", "10001"],
-          M: ["10001", "11011", "10101", "10101", "10001", "10001", "10001"],
-          N: ["10001", "11001", "10101", "10011", "10001", "10001", "10001"],
-          O: ["01110", "10001", "10001", "10001", "10001", "10001", "01110"],
-          R: ["11110", "10001", "10001", "11110", "10100", "10010", "10001"],
-          S: ["01111", "10000", "10000", "01110", "00001", "00001", "11110"],
-          T: ["11111", "00100", "00100", "00100", "00100", "00100", "00100"],
-          U: ["10001", "10001", "10001", "10001", "10001", "10001", "01110"],
-          Y: ["10001", "10001", "01010", "00100", "00100", "00100", "00100"],
-          " ": ["00000", "00000", "00000", "00000", "00000", "00000", "00000"]
-        };
-        const disks = [];
+<script>
+{
+const V='Viteal',S='Solstice',B='Viteal brand book';
+const AR={'fullday-1':'1/1','magnesium-overhead':'848/1056','magnesium-orbit':'848/1056','magnesium-hero':'848/1072','multi-typing':'544/848','multi-daily':'832/1280','multi-street':'1/1','lockin-tempo':'848/1280','winter-coming':'1008/1280','winter-1':'1/1','winter-2':'1/1','strcusx-web-match':'1281/1160'};
+const mk=(g,f,t,k,d,img,vid)=>({key:g+':'+f,t,k,d,c:g==='solstice'?S:V,img,vid,ar:AR[f]||(g==='solstice'?'16/9':'4/5')});
+const base={
+viteal:[
+ ['multi-cover','MULTI 01','Campaign cover','Launch campaign cover: your daily dose of balance.'],
+ ['rest-cover','REST 02','Campaign cover','Launch campaign cover: time to slow down and unwind.'],
+ ['omega-cover','OMEGA 03','Campaign cover','Launch campaign cover: everyday care from within.'],
+ ['lockin-cover','LOCK-IN 04','Campaign cover','Launch campaign cover: focus on what matters.'],
+ ['magnesium-cover','MAGNESIUM 05','Campaign cover','Launch campaign cover: a moment to unwind.'],
+ ['pack-multi','01 Multi','Packaging','Pack artwork for MULTI, soft terracotta accent.'],
+ ['pack-rest','02 Rest','Packaging','Pack artwork for REST, slate blue accent.'],
+ ['pack-omega','03 Omega','Packaging','Pack artwork for OMEGA, warm amber accent.'],
+ ['pack-lockin','04 Lock-in','Packaging','Pack artwork for LOCK-IN, pastel lavender accent.'],
+ ['pack-magnesium','05 Magnesium','Packaging','Pack artwork for MAGNESIUM, pale blue accent.'],
+ ['multi-detail','Multi, product slide','Instagram carousel','Product detail slide in Czech: what is inside and how to take it.'],
+ ['omega-bottle','Omega bottle','Mockup','Close product mockup of the OMEGA bottle.'],
+ ['magnesium-frosted','Magnesium, frosted','Visual concept','Frosted-glass bottle concept for MAGNESIUM.'],
+ ['winter','Winter Mode','Seasonal concept','Seasonal edition concept: same formula, new season.'],
+ ['fullday-1','A full day','Instagram carousel','Lifestyle carousel: a full day, self-care later?']
+].map(([f,t,k,d])=>mk('viteal',f,t,k,d,'img/viteal/'+f+'.webp',null)),
+vfilms:[
+ ['magnesium-hero','Magnesium, hero film','Product film','AI product film for MAGNESIUM with on-screen benefits in Czech.'],
+ ['magnesium-orbit','Magnesium, orbit','Product film','AI camera orbit around the MAGNESIUM bottle among crystals.'],
+ ['magnesium-overhead','Magnesium, overhead','Product film','Overhead AI shot of MAGNESIUM on marble.'],
+ ['multi-daily','Your daily essential','Reel','MULTI reel: your daily essential, made simple.'],
+ ['multi-typing','Multi, ingredients','Reel','MULTI reel with the ingredient list typed over the pack.'],
+ ['multi-street','Multi, street','Reel','Lifestyle reel for MULTI.'],
+ ['lockin-tempo','Drž tempo','Reel','LOCK-IN reel in Czech: keep the pace, stay in your rhythm.'],
+ ['winter-coming','Winter is coming','Reel','Winter Mode seasonal edition reel.'],
+ ['winter-1','Winter Mode, part 1','Reel','Winter Mode reel, first cut.'],
+ ['winter-2','Winter Mode, part 2','Reel','Winter Mode reel, second cut.']
+].map(([f,t,k,d])=>mk('vfilms',f,t,k,d,'img/vposter/'+f+'.webp','vid/viteal/'+f+'.mp4')),
+solstice:[
+ ['cat-cam','Strategy Cat','AI cartoon · where the yield comes from','Strategy Cat explains the income engine. Strategy’s STRC preferred stock pays a dividend, and that income is what strcUSX passes on to depositors. Holders never own STRC shares themselves: they hold a claim on the vault that settles back to USX.'],
+ ['calm-cat','Senior Cat','AI cartoon · how the split works','Senior Cat shows the split. One deposit of USX into the strcUSX vault becomes two tokens: SR-strcUSX is paid first and targets about 7% a year, while JR-strcUSX takes what is left, targets 20%+ and absorbs losses first, so the senior side is protected.'],
+ ['strcusx-web-match','strcUSX web match','Launch','Launch motion for strcUSX, tokenized institutional credit, matched to the product’s web look.'],
+ ['senior-junior','Senior and junior strategy','Explainer','A motion concept that explains a two-tranche structure: one book, two roles.'],
+ ['validator','Validator infrastructure','Reveal','Short reveal of zero-slashing validator infrastructure across SOL, ETH, SUI and NEAR.'],
+ ['final-chance','Final chance campaign','Campaign','Campaign loop with reward messaging for a $2,000 SLX giveaway.'],
+ ['product-system','Product system','Campaign','Campaign motion for the ecosystem: three products, one capital flow.']
+].map(([f,t,k,d])=>mk('solstice',f,t,k,d,'img/'+f+'.webp','vid/'+f+'.mp4')),
+more:[
+ ['mordiem-thread','What it runs. What it costs.','Motion thread · 1:1','Square motion thread for Mordiem, an AI model API: kinetic type, one idea per frame, six frames.'],
+ ['mordiem-faq','Mordiem FAQ','Motion FAQ · 16:9','Fast FAQ format for Mordiem: a typed question, then one big answer per frame.']
+].map(([f,t,k,d])=>({key:'more:'+f,t,k,d,c:'Mordiem',img:'img/'+f+'.webp',vid:'vid/'+f+'.mp4',ar:f==='mordiem-thread'?'1/1':'16/9'}))
+};
+const bbT=['Cover','System scope','System principles','Wordmark','Colour','Typography','Packaging','Product architecture','Label construction','Label information','Data handling','01 Multi','02 Rest','03 Omega','04 Lock-in','05 Magnesium','Czech label copy, Multi','Czech label copy, Rest','Czech label copy, Omega','Czech label copy, Lock-in','Czech label copy, Magnesium','Production release','Shared reverse label','Campaign application'];
+const book=bbT.map((t,i)=>({key:'book:'+i,t,c:B,k:'Page '+(i+1),d:'Viteal Brand Guidelines v6.0, page '+(i+1)+' of 24: '+t.toLowerCase()+'.',img:'img/brandbook/p'+String(i+1).padStart(2,'0')+'.webp',pg:1}));
+let posts=[{id:'multi-vitamins',section:'viteal',title:'01 MULTI',label:'Instagram post',desc:'All the vitamins. None of the life together. Instagram post for MULTI.',type:'image',url:'img/viteal/multi-vitamins.webp',createdAt:1}],hidden=new Set(["vfilms:magnesium-hero", "vfilms:magnesium-orbit", "vfilms:magnesium-overhead", "vfilms:winter-1", "viteal:fullday-1", "viteal:magnesium-frosted", "viteal:multi-detail", "viteal:omega-bottle", "viteal:pack-lockin", "viteal:pack-magnesium", "viteal:pack-multi", "viteal:pack-omega", "viteal:pack-rest", "viteal:rest-cover", "viteal:winter"]),editing=false;
+const groups={};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safe=u=>typeof u==='string'&&(u.startsWith('/_blob/')||u.startsWith('img/')||u.startsWith('vid/')||u.startsWith('https://'))?u:'';
+const media=w=>w.vid?`<video src="${esc(safe(w.vid))}"${w.img?` poster="${esc(safe(w.img))}"`:''} muted loop playsinline preload="${w.img?'none':'metadata'}" aria-label="${esc(w.t)}"></video>`:`<img src="${esc(safe(w.img))}" alt="${esc(w.t)}" loading="lazy">`;
+const card=(w,g,i)=>`<div class="cw"><button class="it" type="button" data-g="${g}" data-i="${i}"><div class="f"${w.ar?` style="aspect-ratio:${w.ar}"`:''}>${media(w)}</div><span class="c">${esc(w.t)}<br><span class="mute">${esc(w.k)}</span></span></button>${g==='book'?'':`<button type="button" class="del" data-k="${esc(w.key)}">Delete</button>`}</div>`;
+const vio=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting&&!matchMedia('(prefers-reduced-motion: reduce)').matches){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+const render=()=>{
+ for(const g of ['viteal','vfilms','solstice','more']){
+  const added=posts.filter(p=>p.section===g).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(p=>({key:'post:'+p.id,id:p.id,assetId:p.assetId,t:p.title||'Untitled',k:p.label||'',d:p.desc||'',c:g==='solstice'?S:g==='more'?'Work':V,img:p.type==='video'?'':p.url,vid:p.type==='video'?p.url:null}));
+  groups[g]=added.concat(base[g].filter(w=>!hidden.has(w.key)));
+ }
+ groups.book=book;
+ const vv=[],a=groups.viteal,b=groups.vfilms;for(let i=0;i<Math.max(a.length,b.length);i++){if(a[i])vv.push(a[i]);if(b[i])vv.push(b[i]);}groups.vmix=vv;
+ document.getElementById('gv').innerHTML=groups.vmix.map((w,i)=>card(w,'vmix',i)).join('');
+ const FE=['solstice:cat-cam','solstice:calm-cat'];
+ document.getElementById('gsf').innerHTML=groups.solstice.map((w,i)=>FE.includes(w.key)?card({...w,ar:''},'solstice',i):'').join('');
+ document.querySelector('.feat').hidden=!groups.solstice.some(w=>FE.includes(w.key));
+ document.getElementById('gs').innerHTML=groups.solstice.map((w,i)=>FE.includes(w.key)?'':card(w,'solstice',i)).join('');
+ document.getElementById('strip').innerHTML=book.map((w,i)=>card(w,'book',i)).join('');
+ document.getElementById('gm').innerHTML=groups.more.map((w,i)=>card(w,'more',i)).join('');
+ document.getElementById('more').hidden=!(groups.more.length||editing);
+ vio.disconnect();document.querySelectorAll('#work .it video').forEach(v=>vio.observe(v));
+};
+render();
+const $=id=>document.getElementById(id);
+const strip=$('strip');
+const step=(el,d)=>el.scrollBy({left:d*el.clientWidth*.8,behavior:'smooth'});
+$('bbp').addEventListener('click',()=>step(strip,-1));$('bbx').addEventListener('click',()=>step(strip,1));
 
-        const renderWord = (word, index) => {
-          const columns = word.length * 5;
-          matrix.style.gridTemplateColumns = `repeat(${columns}, minmax(4px, 1fr))`;
+const ov=$('ov');let G='viteal',cur=0,last=null;
+const pad=n=>String(n).padStart(2,'0');
+const show=i=>{const list=groups[G];if(!list.length)return;cur=(i+list.length)%list.length;const w=list[cur];$('ovc').textContent=w.c+(w.k?' · '+w.k:'');$('ovt').textContent=w.t;$('ovd').textContent=w.d;$('ovn').textContent=pad(cur+1)+'/'+pad(list.length);const V2=$('ovv'),I2=$('ovi');if(w.vid){I2.hidden=true;V2.hidden=false;V2.src=safe(w.vid);if(w.img)V2.poster=safe(w.img);else V2.removeAttribute('poster');V2.muted=false;V2.play().catch(()=>{V2.muted=true;V2.play().catch(()=>{})})}else{V2.pause();V2.hidden=true;V2.removeAttribute('src');I2.hidden=false;I2.src=safe(w.img);I2.alt=w.t;}ov.classList.toggle('page',!!w.pg);};
+const open=(g,i)=>{last=document.activeElement;G=g;show(i);ov.hidden=false;ov.classList.add('on');document.body.style.overflow='hidden';$('close').focus();};
+const close=()=>{$('ovv').pause();ov.classList.remove('on');ov.hidden=true;document.body.style.overflow='';last&&last.focus();};
+$('close').addEventListener('click',close);$('prev').addEventListener('click',()=>show(cur-1));$('next').addEventListener('click',()=>show(cur+1));$('ovi').addEventListener('click',()=>show(cur+1));
+document.addEventListener('keydown',e=>{if(ov.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);});
+let db=null,assets=null;
+const all=()=>Object.values(groups).flat();
+$('work').addEventListener('click',async e=>{
+ const d=e.target.closest('.del');
+ if(d){const k=d.dataset.k;const w=all().find(x=>x.key===k);if(!w||!db)return;if(!window.confirm||true){}
+  if(!d.dataset.sure){d.dataset.sure='1';d.textContent='Sure?';setTimeout(()=>{if(d.isConnected){d.textContent='Delete';delete d.dataset.sure}},3000);return}
+  d.textContent='…';
+  try{ if(w.id){await db.doc('posts/'+w.id).delete();if(w.assetId&&assets)assets.delete(w.assetId).catch(()=>{});}
+       else await db.doc('hidden/'+k.replace(/[^a-z0-9-]/gi,'_')).set({key:k,at:Date.now()}); }
+  catch(err){d.textContent='Failed'}
+  return}
+ const a=e.target.closest('.addb[data-add]');if(a){openForm(a.dataset.add);return}
+ const b=e.target.closest('.it');if(b){open(b.dataset.g,+b.dataset.i);return}
+ const o=e.target.closest('[data-open]');if(o)open(o.dataset.open,Math.min(5,groups.viteal.length-1));
+});
 
-          if (!disks.length) {
-            for (let row = 0; row < 7; row += 1) {
-              for (let column = 0; column < columns; column += 1) {
-                const disk = document.createElement("i");
-                disk.className = "flip-disk";
-                matrix.appendChild(disk);
-                disks.push(disk);
-              }
-            }
-          }
 
-          disks.forEach((disk, position) => {
-            const row = Math.floor(position / columns);
-            const column = position % columns;
-            const isOn = glyphs[word[Math.floor(column / 5)]][row][column % 5] === "1";
-            disk.style.setProperty("--delay", `${(position % 23) * 18}ms`);
-            disk.classList.toggle("is-on", isOn);
-          });
-          counter.textContent = `${String(index + 1).padStart(2, "0")} / ${String(words.length).padStart(2, "0")}`;
-          live.textContent = word;
-        };
-
-        let wordIndex = 0;
-        renderWord(words[wordIndex], wordIndex);
-        window.setInterval(() => {
-          wordIndex = (wordIndex + 1) % words.length;
-          renderWord(words[wordIndex], wordIndex);
-        }, 3000);
-      }
-
-      if ("IntersectionObserver" in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.play().catch(() => {});
-            } else {
-              entry.target.pause();
-            }
-          });
-        }, { threshold: 0.2 });
-
-        loopVideos.forEach((video) => observer.observe(video));
-      }
-    </script>
-  </body>
+}
+</script>
+</body>
 </html>
-
